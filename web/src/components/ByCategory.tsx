@@ -60,7 +60,20 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
 
   const chartData = useMemo(() => {
     const catHistory = history.category[source]?.[activeCategory] || {}
-    const dates = history.dates
+    // A newly introduced race can appear with every contender at 0% before
+    // Gold Derby publishes odds. Only a day with actual category odds is usable;
+    // keep individual 0% entries on those days.
+    const validDates = new Set<string>()
+    for (const points of Object.values(catHistory)) {
+      for (const point of points) {
+        if (Number.isFinite(point.pct) && point.pct > 0) validDates.add(point.date)
+      }
+    }
+    const observedDates = history.dates.filter((date) => validDates.has(date))
+    if (observedDates.length === 0) return []
+    const dates = history.dates.filter(
+      (date) => date >= observedDates[0] && date <= observedDates[observedDates.length - 1],
+    )
     const seriesByKey: Record<string, { date: string; pct: number }[]> = {}
     for (const row of standings) {
       const key = seriesKey(row.candidate, row.film)
@@ -83,7 +96,7 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
       const row: Record<string, string | number | null> = { date }
       for (const key of effectiveSelected) {
         const pt = seriesByKey[key]?.find((p) => p.date === date)
-        row[key] = pt ? pt.pct : null
+        row[key] = validDates.has(date) && pt && Number.isFinite(pt.pct) ? pt.pct : null
       }
       return row
     })
@@ -154,10 +167,10 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
       </div>
 
       <div className="chart-frame">
-        {history.dates.length < 2 ? (
+        {chartData.filter((row) => effectiveSelected.some((key) => typeof row[key] === 'number')).length < 2 ? (
           <p className="empty-chart">
-            Need at least two daily scrapes before a category trend line
-            appears.
+            Need at least two days of published odds for the selected contenders
+            before a category trend line appears.
           </p>
         ) : (
           <ResponsiveContainer width="100%" height={chartHeight}>
@@ -178,6 +191,7 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
                 dataKey="date"
                 tick={{ fill: '#2c3a4a', fontSize: isMobile ? 10 : 11 }}
                 tickMargin={8}
+                tickFormatter={(date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
                 interval="preserveStartEnd"
                 minTickGap={isMobile ? 28 : 16}
               />
@@ -207,7 +221,7 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
                   stroke={PALETTE[i % PALETTE.length]}
                   strokeWidth={2}
                   dot={false}
-                  connectNulls
+                  connectNulls={false}
                 />
               ))}
             </LineChart>
