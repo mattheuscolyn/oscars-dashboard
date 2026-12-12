@@ -362,21 +362,21 @@ main,
   color: var(--down);
 }
 
-.momentum-picker {
+.chart-picker {
   font-family: var(--font-ui);
   font-size: 0.85rem;
   margin-bottom: 0.9rem;
 }
 
-.momentum-picker-bar,
-.momentum-picker-actions {
+.chart-picker-bar,
+.chart-picker-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
 
-.momentum-picker button {
+.chart-picker button {
   min-height: 44px;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--rule);
@@ -386,35 +386,35 @@ main,
   font-weight: 600;
 }
 
-.momentum-picker .all-films-button {
+.chart-picker .chart-picker-primary {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
 
-.momentum-picker button:disabled {
+.chart-picker button:disabled {
   opacity: 0.65;
   cursor: default;
 }
 
-.momentum-picker-count {
+.chart-picker-count {
   color: var(--ink-soft);
 }
 
-.momentum-picker-panel {
+.chart-picker-panel {
   margin-top: 0.5rem;
   border: 1px solid var(--rule);
   background: var(--paper);
   padding: 0.65rem;
 }
 
-.momentum-search {
+.chart-search {
   display: grid;
   gap: 0.3rem;
   font-weight: 600;
 }
 
-.momentum-search input {
+.chart-search input {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -426,12 +426,12 @@ main,
   font-size: 1rem;
 }
 
-.momentum-picker-hint {
+.chart-picker-hint {
   margin: 0.55rem 0;
   color: var(--ink-soft);
 }
 
-.momentum-film-list {
+.chart-choice-list {
   list-style: none;
   margin: 0 0 0.55rem;
   padding: 0;
@@ -439,7 +439,7 @@ main,
   overflow-y: auto;
 }
 
-.momentum-film-list label {
+.chart-choice-list label {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -449,23 +449,23 @@ main,
   cursor: pointer;
 }
 
-.momentum-film-list label:has(:disabled) {
+.chart-choice-list label:has(:disabled) {
   color: var(--ink-soft);
   cursor: default;
 }
 
-.momentum-film-list input {
+.chart-choice-list input {
   flex: none;
   width: 1.1rem;
   height: 1.1rem;
   accent-color: var(--ink);
 }
 
-.momentum-picker-actions {
+.chart-picker-actions {
   justify-content: space-between;
 }
 
-.momentum-legend {
+.chart-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.8rem;
@@ -476,13 +476,13 @@ main,
   font: 0.75rem var(--font-ui);
 }
 
-.momentum-legend li {
+.chart-legend li {
   display: flex;
   align-items: baseline;
   gap: 0.3rem;
 }
 
-.momentum-legend li span {
+.chart-legend li span {
   width: 0.9rem;
   height: 3px;
   flex: none;
