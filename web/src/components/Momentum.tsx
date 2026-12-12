@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   CartesianGrid,
   Line,
@@ -13,23 +13,8 @@ import { alwaysTopN, formatPct, risersFallers } from '../utils'
 import { SourceToggle } from './SourceToggle'
 import { useIsMobile } from '../useIsMobile'
 
-const PALETTE = [
-  '#8b6914',
-  '#2c3a4a',
-  '#a63d2f',
-  '#3d6b5a',
-  '#6b4c7a',
-  '#b07d3a',
-  '#1e4d6b',
-  '#7a3e3e',
-]
-
-const FILM_LIMIT = PALETTE.length
-const EMPTY_FILMS: string[] = []
-
-function searchKey(text: string) {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim()
-}
+import { CHART_PALETTE, useChartSelection } from '../useChartSelection'
+import { ChartLegend, ChartSelection } from './ChartSelection'
 
 interface Props {
   latest: LatestData
@@ -41,26 +26,13 @@ interface Props {
 export function Momentum({ latest, history, source, onSourceChange }: Props) {
   const isMobile = useIsMobile()
   const chartHeight = isMobile ? 220 : 360
-  const [selected, setSelected] = useState<string[] | null>(null)
-  const [pickerOpen, setPickerOpen] = useState(false)
-  const [query, setQuery] = useState('')
   const [windowDays, setWindowDays] = useState<number | 'all'>(30)
-  const pickerButton = useRef<HTMLButtonElement>(null)
-
-  const allFilms = useMemo(
-    () => Array.from(new Set((latest.watch_priority[source] || []).map((r) => r.film))),
+  const choices = useMemo(
+    () => Array.from(new Set((latest.watch_priority[source] || []).map((r) => r.film)))
+      .map((film) => ({ key: film, label: film })),
     [latest, source],
   )
-  const effectiveSelected = useMemo(() => {
-    if (selected === null) return allFilms.slice(0, FILM_LIMIT)
-    const available = new Set(allFilms)
-    return selected.filter((film) => available.has(film))
-  }, [allFilms, selected])
-  const matchingFilms = useMemo(() => {
-    if (!pickerOpen) return EMPTY_FILMS
-    const needle = searchKey(query)
-    return needle ? allFilms.filter((film) => searchKey(film).includes(needle)) : allFilms
-  }, [allFilms, pickerOpen, query])
+  const { effectiveSelected, setSelected } = useChartSelection(choices)
 
   const chartData = useMemo(() => {
     const watch = history.watch[source] || {}
@@ -85,20 +57,6 @@ export function Momentum({ latest, history, source, onSourceChange }: Props) {
     [history, source],
   )
 
-  function toggleFilm(film: string) {
-    if (effectiveSelected.includes(film)) {
-      setSelected(effectiveSelected.filter((f) => f !== film))
-    } else if (effectiveSelected.length < FILM_LIMIT) {
-      setSelected([...effectiveSelected, film])
-    }
-  }
-
-  function closePicker() {
-    setPickerOpen(false)
-    setQuery('')
-    pickerButton.current?.focus()
-  }
-
   return (
     <section className="panel">
       <header className="panel-header">
@@ -112,82 +70,12 @@ export function Momentum({ latest, history, source, onSourceChange }: Props) {
         <SourceToggle value={source} onChange={onSourceChange} />
       </header>
 
-      <div className="momentum-picker" role="group" aria-label="Chart films">
-        <div className="momentum-picker-bar">
-          <button
-            ref={pickerButton}
-            type="button"
-            className="all-films-button"
-            aria-expanded={pickerOpen}
-            aria-controls="momentum-film-picker"
-            onClick={() => pickerOpen ? closePicker() : setPickerOpen(true)}
-          >
-            All films <span aria-hidden="true">{pickerOpen ? '▴' : '▾'}</span>
-          </button>
-          <button type="button" onClick={() => setSelected(null)}>Reset to top 8</button>
-          <span className="momentum-picker-count" role="status">
-            {effectiveSelected.length} of {FILM_LIMIT} shown
-          </span>
-        </div>
-        <div
-          id="momentum-film-picker"
-          className="momentum-picker-panel"
-          hidden={!pickerOpen}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') {
-              event.preventDefault()
-              closePicker()
-            }
-          }}
-        >
-          <label className="momentum-search">
-            Search all {allFilms.length} films
-            <input
-              type="search"
-              placeholder="Film title"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </label>
-          <p id="momentum-film-limit" className="momentum-picker-hint">
-            {effectiveSelected.length >= FILM_LIMIT
-              ? 'Chart is full. Uncheck a film or clear the selection to add another.'
-              : `Choose up to ${FILM_LIMIT} films to compare.`}
-          </p>
-          <ul className="momentum-film-list" aria-label="Available films">
-            {[...matchingFilms].sort((a, b) => a.localeCompare(b)).map((film) => {
-              const checked = effectiveSelected.includes(film)
-              return (
-                <li key={film}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      disabled={!checked && effectiveSelected.length >= FILM_LIMIT}
-                      aria-describedby="momentum-film-limit"
-                      onChange={() => toggleFilm(film)}
-                    />
-                    <span>{film}</span>
-                  </label>
-                </li>
-              )
-            })}
-          </ul>
-          {!matchingFilms.length && (
-            <p role="status">{query.trim() ? 'No matching films.' : 'No films available.'}</p>
-          )}
-          <div className="momentum-picker-actions">
-            <button
-              type="button"
-              disabled={!effectiveSelected.length}
-              onClick={() => setSelected([])}
-            >
-              Clear selection
-            </button>
-            <button type="button" onClick={closePicker}>Done</button>
-          </div>
-        </div>
-      </div>
+      <ChartSelection
+        choices={choices}
+        effectiveSelected={effectiveSelected}
+        setSelected={setSelected}
+        plural="films"
+      />
 
       <div className="chart-frame">
         {history.dates.length < 2 ? (
@@ -240,7 +128,7 @@ export function Momentum({ latest, history, source, onSourceChange }: Props) {
                   key={film}
                   type="monotone"
                   dataKey={film}
-                  stroke={PALETTE[i % PALETTE.length]}
+                  stroke={CHART_PALETTE[i]}
                   strokeWidth={2}
                   dot={false}
                   connectNulls
@@ -250,14 +138,7 @@ export function Momentum({ latest, history, source, onSourceChange }: Props) {
           </ResponsiveContainer>
         )}
         {history.dates.length >= 2 && effectiveSelected.length > 0 && (
-          <ul className="momentum-legend" aria-label="Films shown on chart">
-            {effectiveSelected.map((film, i) => (
-              <li key={film}>
-                <span aria-hidden="true" style={{ backgroundColor: PALETTE[i] }} />
-                {film}
-              </li>
-            ))}
-          </ul>
+          <ChartLegend labels={effectiveSelected} ariaLabel="Films shown on chart" />
         )}
       </div>
 

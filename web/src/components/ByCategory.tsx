@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
   CartesianGrid,
-  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -15,16 +14,10 @@ import { PosterThumb } from './PosterThumb'
 import { SourceToggle } from './SourceToggle'
 import { useIsMobile } from '../useIsMobile'
 
-const PALETTE = [
-  '#8b6914',
-  '#2c3a4a',
-  '#a63d2f',
-  '#3d6b5a',
-  '#6b4c7a',
-  '#b07d3a',
-  '#1e4d6b',
-  '#7a3e3e',
-]
+import { CHART_PALETTE, useChartSelection } from '../useChartSelection'
+import { ChartLegend, ChartSelection } from './ChartSelection'
+
+const EMPTY_STANDINGS: NonNullable<LatestData['categories'][SourceKey]>[string] = []
 
 interface Props {
   latest: LatestData
@@ -41,22 +34,22 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
   }, [latest, source])
 
   const [category, setCategory] = useState(categories[0] || '')
-  const [selected, setSelected] = useState<string[]>([])
 
   const activeCategory =
     category && categories.includes(category)
       ? category
       : categories[0] || ''
 
-  const standings = latest.categories[source]?.[activeCategory] || []
+  const standings = latest.categories[source]?.[activeCategory] ?? EMPTY_STANDINGS
 
   const posters = useMemo(() => posterIndex(latest), [latest])
 
-  const topKeys = useMemo(() => {
-    return standings.slice(0, 8).map((r) => seriesKey(r.candidate, r.film))
-  }, [standings])
-
-  const effectiveSelected = selected.length ? selected : topKeys
+  const labels = useMemo(() => new Map(standings.map((row) => [
+    seriesKey(row.candidate, row.film),
+    row.candidate === row.film ? row.film : `${row.candidate} (${row.film})`,
+  ])), [standings])
+  const choices = useMemo(() => [...labels].map(([key, label]) => ({ key, label })), [labels])
+  const { effectiveSelected, setSelected } = useChartSelection(choices)
 
   const chartData = useMemo(() => {
     const catHistory = history.category[source]?.[activeCategory] || {}
@@ -102,18 +95,13 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
     })
   }, [history, source, activeCategory, standings, effectiveSelected])
 
-  function toggleKey(key: string) {
-    setSelected((prev) => {
-      const base = prev.length ? prev : topKeys
-      return base.includes(key)
-        ? base.filter((k) => k !== key)
-        : [...base, key].slice(0, 8)
-    })
-  }
+  const hasTrend = chartData.filter((row) =>
+    effectiveSelected.some((key) => typeof row[key] === 'number'),
+  ).length >= 2
 
   function onCategoryChange(next: string) {
     setCategory(next)
-    setSelected([])
+    setSelected(null)
   }
 
   return (
@@ -146,28 +134,20 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
         </label>
       </div>
 
-      <div className="film-picks film-picks-scroll">
-        {standings.slice(0, isMobile ? 10 : 16).map((row) => {
-          const key = seriesKey(row.candidate, row.film)
-          const label =
-            row.candidate === row.film
-              ? row.film
-              : `${row.candidate} (${row.film})`
-          return (
-            <button
-              key={key}
-              type="button"
-              className={effectiveSelected.includes(key) ? 'active' : ''}
-              onClick={() => toggleKey(key)}
-            >
-              {label}
-            </button>
-          )
-        })}
-      </div>
+      <ChartSelection
+        key={activeCategory}
+        choices={choices}
+        effectiveSelected={effectiveSelected}
+        setSelected={setSelected}
+        plural="contenders"
+      />
 
       <div className="chart-frame">
-        {chartData.filter((row) => effectiveSelected.some((key) => typeof row[key] === 'number')).length < 2 ? (
+        {!effectiveSelected.length && standings.length > 0 ? (
+          <p className="empty-chart">
+            No contenders selected. Open All contenders to choose names, or reset to the top 8.
+          </p>
+        ) : !hasTrend ? (
           <p className="empty-chart">
             Need at least two days of published odds for the selected contenders
             before a category trend line appears.
@@ -212,13 +192,13 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
                   fontSize: 12,
                 }}
               />
-              {!isMobile && <Legend />}
               {effectiveSelected.map((key, i) => (
                 <Line
                   key={key}
                   type="monotone"
                   dataKey={key}
-                  stroke={PALETTE[i % PALETTE.length]}
+                  name={labels.get(key) || key}
+                  stroke={CHART_PALETTE[i]}
                   strokeWidth={2}
                   dot={false}
                   connectNulls={false}
@@ -226,6 +206,12 @@ export function ByCategory({ latest, history, source, onSourceChange }: Props) {
               ))}
             </LineChart>
           </ResponsiveContainer>
+        )}
+        {hasTrend && (
+          <ChartLegend
+            labels={effectiveSelected.map((key) => labels.get(key) || key)}
+            ariaLabel="Contenders shown on chart"
+          />
         )}
       </div>
 
