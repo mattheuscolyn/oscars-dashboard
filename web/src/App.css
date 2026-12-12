@@ -197,7 +197,6 @@ main,
 
 .source-toggle button,
 .pill-group button,
-.film-picks button,
 .missing-actions button {
   font-family: var(--font-ui);
   font-size: 0.8rem;
@@ -210,8 +209,7 @@ main,
 }
 
 .source-toggle button.active,
-.pill-group button.active,
-.film-picks button.active {
+.pill-group button.active {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
@@ -364,11 +362,131 @@ main,
   color: var(--down);
 }
 
-.film-picks {
+.momentum-picker {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.momentum-picker-bar,
+.momentum-picker-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.momentum-picker button {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.momentum-picker .all-films-button {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.momentum-picker button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.momentum-picker-count {
+  color: var(--ink-soft);
+}
+
+.momentum-picker-panel {
+  margin-top: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 0.65rem;
+}
+
+.momentum-search {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.momentum-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.momentum-picker-hint {
+  margin: 0.55rem 0;
+  color: var(--ink-soft);
+}
+
+.momentum-film-list {
+  list-style: none;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  max-height: min(15rem, 35vh);
+  overflow-y: auto;
+}
+
+.momentum-film-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.momentum-film-list label:has(:disabled) {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.momentum-film-list input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--ink);
+}
+
+.momentum-picker-actions {
+  justify-content: space-between;
+}
+
+.momentum-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0.45rem 0.4rem;
+  color: var(--ink);
+  font: 0.75rem var(--font-ui);
+}
+
+.momentum-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.momentum-legend li span {
+  width: 0.9rem;
+  height: 3px;
+  flex: none;
+  align-self: center;
 }
 
 .chart-frame {
@@ -749,7 +867,6 @@ main,
 
   .source-toggle button,
   .pill-group button,
-  .film-picks button,
   .missing-actions button {
     min-height: 40px;
     padding: 0.45rem 0.55rem;
@@ -789,25 +906,6 @@ main,
 
   .release-toolbar .pill-group {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .film-picks-scroll {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    margin: 0 -0.85rem 0.85rem;
-    padding: 0.15rem 0.85rem 0.45rem;
-    scrollbar-width: thin;
-  }
-
-  .film-picks-scroll button {
-    flex: 0 0 auto;
-    max-width: 11rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .chart-frame {
