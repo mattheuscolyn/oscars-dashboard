@@ -1,0 +1,888 @@
+{
+  "season": "2027",
+  "announcementDate": "2026-12-15",
+  "snapshotAt": "2026-12-15T09:17:35.558646+00:00",
+  "academyUrl": "https://press.oscars.org/news/99th-oscarsr-shortlists-12-award-categories-announced",
+  "snapshotUrl": "https://github.com/mattheuscolyn/oscars-dashboard/blob/a8e9defd515f35ad9fdb1f205f805453f5d73f0c/data/snapshots/2026-12-15.json",
+  "categories": [
+    {
+      "id": "cinematography",
+      "label": "Cinematography",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "All of a Sudden",
+          "rank": 22,
+          "pct": 0.15
+        },
+        {
+          "film": "The Bride!"
+        },
+        {
+          "film": "Digger",
+          "rank": 8,
+          "pct": 14.79
+        },
+        {
+          "film": "Disclosure Day",
+          "rank": 20,
+          "pct": 0.23
+        },
+        {
+          "film": "Dune: Part Three",
+          "rank": 3,
+          "pct": 88.28
+        },
+        {
+          "film": "Fatherland",
+          "rank": 6,
+          "pct": 32.41
+        },
+        {
+          "film": "Fjord",
+          "rank": 59,
+          "pct": 0
+        },
+        {
+          "film": "The Further Mis-Adventures of Cliff Booth",
+          "rank": 13,
+          "pct": 0.69
+        },
+        {
+          "film": "La Bola Negra",
+          "rank": 2,
+          "pct": 96.4
+        },
+        {
+          "film": "The Odyssey",
+          "rank": 1,
+          "pct": 97.09
+        },
+        {
+          "film": "Paper Tiger",
+          "rank": 76,
+          "pct": 0
+        },
+        {
+          "film": "Primetime",
+          "rank": 11,
+          "pct": 1.15
+        },
+        {
+          "film": "Project Hail Mary",
+          "rank": 4,
+          "pct": 79.62
+        },
+        {
+          "film": "Queen at Sea",
+          "rank": 41,
+          "pct": 0.08
+        },
+        {
+          "film": "Rose",
+          "rank": 16,
+          "pct": 0.38
+        },
+        {
+          "film": "Werwulf",
+          "rank": 5,
+          "pct": 49.73
+        },
+        {
+          "film": "Wild Horse Nine",
+          "rank": 10,
+          "pct": 1.92
+        },
+        {
+          "film": "Wildwood",
+          "rank": 9,
+          "pct": 3.52
+        },
+        {
+          "film": "You Can See Everything",
+          "rank": 7,
+          "pct": 22.84
+        },
+        {
+          "film": "Your Mother Your Mother Your Mother",
+          "rank": 25,
+          "pct": 0.15
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "casting",
+      "label": "Casting",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "Being Heumann",
+          "rank": 7,
+          "pct": 24.42
+        },
+        {
+          "film": "Clarissa",
+          "rank": 71,
+          "pct": 0
+        },
+        {
+          "film": "Club Kid",
+          "rank": 9,
+          "pct": 5.56
+        },
+        {
+          "film": "The Debut",
+          "rank": 4,
+          "pct": 58.28
+        },
+        {
+          "film": "Elsinore",
+          "rank": 12,
+          "pct": 2.24
+        },
+        {
+          "film": "Fjord",
+          "rank": 21,
+          "pct": 0.22
+        },
+        {
+          "film": "I Play Rocky",
+          "rank": 6,
+          "pct": 49.06
+        },
+        {
+          "film": "La Bola Negra",
+          "rank": 1,
+          "pct": 96.75
+        },
+        {
+          "film": "The Odyssey",
+          "rank": 2,
+          "pct": 95.88
+        },
+        {
+          "film": "Wild Horse Nine",
+          "rank": 3,
+          "pct": 85.97
+        }
+      ],
+      "topFiveMisses": [
+        {
+          "film": "The Invite",
+          "rank": 5,
+          "pct": 49.75
+        }
+      ]
+    },
+    {
+      "id": "documentary-feature",
+      "label": "Documentary Feature",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "American Doctor",
+          "rank": 4,
+          "pct": 78.4
+        },
+        {
+          "film": "Ask E. Jean",
+          "rank": 33,
+          "pct": 0.08
+        },
+        {
+          "film": "The Bend in the River"
+        },
+        {
+          "film": "Birds of War"
+        },
+        {
+          "film": "14th",
+          "rank": 8,
+          "pct": 8.75
+        },
+        {
+          "film": "A Fox under a Pink Moon",
+          "rank": 10,
+          "pct": 6.03
+        },
+        {
+          "film": "Musk",
+          "rank": 5,
+          "pct": 42.18
+        },
+        {
+          "film": "NAZA",
+          "rank": 2,
+          "pct": 96.43
+        },
+        {
+          "film": "Once upon a Time in Harlem",
+          "rank": 1,
+          "pct": 96.51
+        },
+        {
+          "film": "One in a Million",
+          "rank": 11,
+          "pct": 3.4
+        },
+        {
+          "film": "Rehearsals for a Revolution",
+          "rank": 6,
+          "pct": 32.88
+        },
+        {
+          "film": "Remake",
+          "rank": 23,
+          "pct": 0.25
+        },
+        {
+          "film": "Steal This Story, Please!",
+          "rank": 25,
+          "pct": 0.17
+        },
+        {
+          "film": "To Hold a Mountain"
+        },
+        {
+          "film": "You Can See Everything",
+          "rank": 3,
+          "pct": 94.3
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "international-feature",
+      "label": "International Feature",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "Adult Supervision",
+          "detail": "Sweden"
+        },
+        {
+          "film": "All of a Sudden",
+          "detail": "Japan",
+          "rank": 2,
+          "pct": 95.81
+        },
+        {
+          "film": "Ben’Imana",
+          "detail": "Rwanda",
+          "rank": 12,
+          "pct": 0.93
+        },
+        {
+          "film": "Coward",
+          "detail": "Belgium",
+          "rank": 8,
+          "pct": 1.71
+        },
+        {
+          "film": "The Dreamed Adventure",
+          "detail": "Bulgaria",
+          "rank": 16,
+          "pct": 0.16
+        },
+        {
+          "film": "Fatherland",
+          "detail": "Poland",
+          "rank": 5,
+          "pct": 50.47
+        },
+        {
+          "film": "Filipiñana",
+          "detail": "Philippines",
+          "rank": 13,
+          "pct": 0.47
+        },
+        {
+          "film": "Fjord",
+          "detail": "Romania",
+          "rank": 4,
+          "pct": 81.83
+        },
+        {
+          "film": "La Bola Negra",
+          "detail": "Spain",
+          "rank": 1,
+          "pct": 97.67
+        },
+        {
+          "film": "Minotaur",
+          "detail": "France",
+          "rank": 7,
+          "pct": 27.04
+        },
+        {
+          "film": "Once upon a Time in the Middle East",
+          "detail": "China",
+          "rank": 50,
+          "pct": 0
+        },
+        {
+          "film": "Possible Love",
+          "detail": "South Korea",
+          "rank": 3,
+          "pct": 93.94
+        },
+        {
+          "film": "Rehearsals for a Revolution",
+          "detail": "United Kingdom",
+          "rank": 18,
+          "pct": 0.16
+        },
+        {
+          "film": "Rose",
+          "detail": "Austria",
+          "rank": 6,
+          "pct": 34.5
+        },
+        {
+          "film": "Woman Unknown",
+          "detail": "Denmark",
+          "rank": 10,
+          "pct": 1.01
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "makeup",
+      "label": "Makeup & Hairstyling",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "The Bride!",
+          "rank": 15,
+          "pct": 0.4
+        },
+        {
+          "film": "Digger",
+          "rank": 3,
+          "pct": 89.58
+        },
+        {
+          "film": "Dune: Part Three",
+          "rank": 5,
+          "pct": 80.37
+        },
+        {
+          "film": "Ebenezer"
+        },
+        {
+          "film": "Fatherland",
+          "rank": 18,
+          "pct": 0.24
+        },
+        {
+          "film": "The Further Mis-Adventures of Cliff Booth",
+          "rank": 13,
+          "pct": 0.48
+        },
+        {
+          "film": "Michael",
+          "rank": 7,
+          "pct": 14.84
+        },
+        {
+          "film": "The Odyssey",
+          "rank": 1,
+          "pct": 95.03
+        },
+        {
+          "film": "Werwulf",
+          "rank": 2,
+          "pct": 92.31
+        },
+        {
+          "film": "Wicker",
+          "rank": 4,
+          "pct": 84.62
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "score",
+      "label": "Original Score",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "Artificial",
+          "rank": 8,
+          "pct": 7.85
+        },
+        {
+          "film": "Coyote vs. Acme",
+          "rank": 16,
+          "pct": 0.39
+        },
+        {
+          "film": "The Debut",
+          "rank": 11,
+          "pct": 1.1
+        },
+        {
+          "film": "Digger",
+          "rank": 29,
+          "pct": 0.16
+        },
+        {
+          "film": "Disclosure Day",
+          "rank": 5,
+          "pct": 63.19
+        },
+        {
+          "film": "Dune: Part Three",
+          "rank": 4,
+          "pct": 67.5
+        },
+        {
+          "film": "The Eyes of Ghana"
+        },
+        {
+          "film": "The Invite",
+          "rank": 13,
+          "pct": 0.63
+        },
+        {
+          "film": "La Bola Negra",
+          "rank": 2,
+          "pct": 96.55
+        },
+        {
+          "film": "Obsession",
+          "rank": 12,
+          "pct": 0.63
+        },
+        {
+          "film": "The Odyssey",
+          "rank": 1,
+          "pct": 97.33
+        },
+        {
+          "film": "Project Hail Mary",
+          "rank": 3,
+          "pct": 91.6
+        },
+        {
+          "film": "Tenzing",
+          "rank": 34,
+          "pct": 0.08
+        },
+        {
+          "film": "Toy Story 5",
+          "rank": 23,
+          "pct": 0.16
+        },
+        {
+          "film": "Wicker",
+          "rank": 17,
+          "pct": 0.39
+        },
+        {
+          "film": "Wild Horse Nine",
+          "rank": 9,
+          "pct": 4.24
+        },
+        {
+          "film": "Wildwood",
+          "rank": 7,
+          "pct": 14.44
+        },
+        {
+          "film": "Wuthering Heights"
+        },
+        {
+          "film": "You Can See Everything",
+          "rank": 6,
+          "pct": 39.64
+        },
+        {
+          "film": "Your Mother Your Mother Your Mother"
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "song",
+      "label": "Original Song",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "Artificial",
+          "detail": "The Saddest Song",
+          "rank": 9,
+          "pct": 5.21
+        },
+        {
+          "film": "Behemoth!",
+          "detail": "Your God Is Sleeping",
+          "rank": 8,
+          "pct": 12.92
+        },
+        {
+          "film": "By Any Means",
+          "detail": "By Any Means",
+          "rank": 6,
+          "pct": 32.37
+        },
+        {
+          "film": "The Debut",
+          "detail": "This City May Have Chewed Me Up (But It Hasn’t Spit Me Out)",
+          "rank": 2,
+          "pct": 95.17
+        },
+        {
+          "film": "The Devil Wears Prada 2",
+          "detail": "Runway",
+          "rank": 12,
+          "pct": 3.19
+        },
+        {
+          "film": "Gregg Allman: The Music of My Soul",
+          "detail": "My Cross To Bear"
+        },
+        {
+          "film": "The Hunger Games: Sunrise on the Reaping",
+          "detail": "Draw You Out",
+          "rank": 15,
+          "pct": 1.01
+        },
+        {
+          "film": "La Bola Negra",
+          "detail": "La Nieve",
+          "rank": 1,
+          "pct": 98.21
+        },
+        {
+          "film": "Linda Perry: Let It Die Here",
+          "detail": "What Lies With You",
+          "rank": 16,
+          "pct": 0.7
+        },
+        {
+          "film": "Maserati: The Brothers",
+          "detail": "One Right Here",
+          "rank": 7,
+          "pct": 24.44
+        },
+        {
+          "film": "The Odyssey",
+          "detail": "When I’m Home",
+          "rank": 4,
+          "pct": 72.04
+        },
+        {
+          "film": "Toy Story 5",
+          "detail": "I Knew It, I Knew You",
+          "rank": 3,
+          "pct": 90.97
+        },
+        {
+          "film": "Wildwood",
+          "detail": "The Better Part Of Bravery",
+          "rank": 5,
+          "pct": 42.76
+        },
+        {
+          "film": "Wuthering Heights",
+          "detail": "House"
+        },
+        {
+          "film": "Your Mother Your Mother Your Mother",
+          "detail": "Now I’m Listening",
+          "rank": 19,
+          "pct": 0.39
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "sound",
+      "label": "Sound",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "Behemoth!",
+          "rank": 10,
+          "pct": 3.08
+        },
+        {
+          "film": "Digger",
+          "rank": 18,
+          "pct": 0.33
+        },
+        {
+          "film": "Disclosure Day",
+          "rank": 6,
+          "pct": 19.25
+        },
+        {
+          "film": "Dune: Part Three",
+          "rank": 3,
+          "pct": 95.5
+        },
+        {
+          "film": "The Further Mis-Adventures of Cliff Booth",
+          "rank": 13,
+          "pct": 0.75
+        },
+        {
+          "film": "Michael",
+          "rank": 7,
+          "pct": 10.08
+        },
+        {
+          "film": "The Odyssey",
+          "rank": 1,
+          "pct": 98.08
+        },
+        {
+          "film": "Project Hail Mary",
+          "rank": 2,
+          "pct": 96.83
+        },
+        {
+          "film": "Spider-Man: Brand New Day",
+          "rank": 16,
+          "pct": 0.42
+        },
+        {
+          "film": "Tuner",
+          "rank": 9,
+          "pct": 4.17
+        }
+      ],
+      "topFiveMisses": [
+        {
+          "film": "La Bola Negra",
+          "rank": 4,
+          "pct": 85.33
+        },
+        {
+          "film": "Godzilla Minus Zero",
+          "rank": 5,
+          "pct": 67.83
+        }
+      ]
+    },
+    {
+      "id": "visual-effects",
+      "label": "Visual Effects",
+      "tracked": true,
+      "entries": [
+        {
+          "film": "Digger",
+          "rank": 19,
+          "pct": 0.17
+        },
+        {
+          "film": "Dune: Part Three",
+          "rank": 2,
+          "pct": 97.11
+        },
+        {
+          "film": "Godzilla Minus Zero",
+          "rank": 3,
+          "pct": 94.04
+        },
+        {
+          "film": "Heart of the Beast"
+        },
+        {
+          "film": "The Odyssey",
+          "rank": 4,
+          "pct": 94.04
+        },
+        {
+          "film": "Project Hail Mary",
+          "rank": 1,
+          "pct": 98.04
+        },
+        {
+          "film": "The Sheep Detectives",
+          "rank": 9,
+          "pct": 3.91
+        },
+        {
+          "film": "Spider-Man: Brand New Day",
+          "rank": 7,
+          "pct": 7.06
+        },
+        {
+          "film": "Star Wars: The Mandalorian and Grogu",
+          "rank": 14,
+          "pct": 0.6
+        },
+        {
+          "film": "Wildwood",
+          "rank": 5,
+          "pct": 75.57
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "animated-short",
+      "label": "Animated Short",
+      "tracked": false,
+      "entries": [
+        {
+          "film": "Apart"
+        },
+        {
+          "film": "Because Today Is Saturday"
+        },
+        {
+          "film": "Danse Macabre"
+        },
+        {
+          "film": "Daughters of the Late Colonel"
+        },
+        {
+          "film": "18 Months"
+        },
+        {
+          "film": "The End"
+        },
+        {
+          "film": "Gauze"
+        },
+        {
+          "film": "God Is Shy"
+        },
+        {
+          "film": "Living with a Visionary"
+        },
+        {
+          "film": "Paper Trail"
+        },
+        {
+          "film": "Pigeons"
+        },
+        {
+          "film": "Please"
+        },
+        {
+          "film": "Saba"
+        },
+        {
+          "film": "The Undying Pain of Existence"
+        },
+        {
+          "film": "When the Sea Was Calm"
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "documentary-short",
+      "label": "Documentary Short",
+      "tracked": false,
+      "entries": [
+        {
+          "film": "Allies in Exile"
+        },
+        {
+          "film": "The Baddest Speechwriter of All"
+        },
+        {
+          "film": "The Boys and the Bees"
+        },
+        {
+          "film": "A Derailment"
+        },
+        {
+          "film": "Free Joan Little"
+        },
+        {
+          "film": "The Hotline"
+        },
+        {
+          "film": "Listen"
+        },
+        {
+          "film": "A Month in Minnesota"
+        },
+        {
+          "film": "One Last Order"
+        },
+        {
+          "film": "An Open Field"
+        },
+        {
+          "film": "Outposts: Nothing Here Is Yours"
+        },
+        {
+          "film": "Some Kind of Refuge"
+        },
+        {
+          "film": "They’re Here"
+        },
+        {
+          "film": "The Tuners"
+        },
+        {
+          "film": "Water Cooler"
+        }
+      ],
+      "topFiveMisses": []
+    },
+    {
+      "id": "live-action-short",
+      "label": "Live Action Short",
+      "tracked": false,
+      "entries": [
+        {
+          "film": "Agapito"
+        },
+        {
+          "film": "Agnès"
+        },
+        {
+          "film": "Callback"
+        },
+        {
+          "film": "Close Your Eyes Hind"
+        },
+        {
+          "film": "Coyotes"
+        },
+        {
+          "film": "The Dragon Letter"
+        },
+        {
+          "film": "A Family Woman"
+        },
+        {
+          "film": "Flesh Impact"
+        },
+        {
+          "film": "For the Opponents"
+        },
+        {
+          "film": "Getar Hero"
+        },
+        {
+          "film": "I Will Be Alright"
+        },
+        {
+          "film": "Jazz Infernal"
+        },
+        {
+          "film": "Kiloran Bay"
+        },
+        {
+          "film": "Trio"
+        },
+        {
+          "film": "We Were Here"
+        }
+      ],
+      "topFiveMisses": []
+    }
+  ]
+}

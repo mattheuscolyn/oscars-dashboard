@@ -1,0 +1,81 @@
+.shortlists { max-width: 64rem; }
+
+.shortlist-overview, .shortlist-misses {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.shortlist-stat {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-right: .15rem;
+}
+
+.shortlist-overview p, .shortlist-tools p, .shortlist-source {
+  font: .875rem/1.45 var(--font-ui);
+  color: var(--ink-soft);
+  margin: .3rem 0 0;
+}
+
+.shortlist-tools {
+  display: flex;
+  gap: .5rem .75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  font-family: var(--font-ui);
+}
+
+.shortlist-tools label, .shortlist-misses strong { font-weight: 600; }
+
+.shortlist-tools select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.shortlist-tools p { margin: 0; }
+.shortlist-misses { border-left-color: var(--down); }
+.shortlist-misses ul { margin: .2rem 0 0; padding-inline-start: 1.2rem; }
+.shortlist-misses span { color: var(--ink-soft); font-family: var(--font-ui); font-size: .875rem; }
+
+.shortlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+}
+
+.shortlist-table th, .shortlist-table td {
+  padding: .6rem .8rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.shortlist-table thead th { background: var(--ink); color: var(--paper); }
+.shortlist-table tbody th { font-weight: 600; overflow-wrap: anywhere; }
+.shortlist-table small { display: block; color: var(--ink-soft); font-weight: 400; }
+.shortlist-table td, .shortlist-table thead th:not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.shortlist-source { margin-top: .65rem; }
+.shortlist-source a { color: var(--gold); text-underline-offset: 3px; }
+
+@media (max-width: 540px) {
+  .shortlist-tools select { flex: 1 1 13rem; min-width: 0; }
+  .shortlist-tools p { flex-basis: 100%; }
+  .shortlist-table th, .shortlist-table td { padding-inline: .45rem; }
+  .shortlist-table thead th { font-size: .8rem; }
+}

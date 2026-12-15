@@ -2,24 +2,35 @@ import { useState } from 'react'
 import { ByCategory } from './components/ByCategory'
 import { Momentum } from './components/Momentum'
 import { Releases } from './components/Releases'
+import { Shortlists } from './components/Shortlists'
 import { WatchPriority } from './components/WatchPriority'
 import type { SourceKey } from './types'
 import { useDashboardData } from './useData'
 import './App.css'
 
-type Tab = 'watch' | 'momentum' | 'category' | 'releases'
+type Tab = 'watch' | 'momentum' | 'category' | 'shortlists' | 'releases'
 
 const TABS: { id: Tab; label: string; short: string }[] = [
   { id: 'watch', label: 'Watch priority', short: 'Watch' },
   { id: 'momentum', label: 'Momentum', short: 'Momentum' },
   { id: 'category', label: 'By category', short: 'Category' },
+  { id: 'shortlists', label: 'Shortlists', short: 'Shortlists' },
   { id: 'releases', label: 'Releases', short: 'Releases' },
 ]
 
 export default function App() {
   const { latest, history, error, loading } = useDashboardData()
-  const [tab, setTab] = useState<Tab>('watch')
+  const [tab, setTab] = useState<Tab>(() => window.location.hash === '#shortlists' ? 'shortlists' : 'watch')
   const [source, setSource] = useState<SourceKey>('combined')
+
+  function selectTab(next: Tab) {
+    if (next === 'shortlists' || window.location.hash === '#shortlists') {
+      const url = new URL(window.location.href)
+      url.hash = next === 'shortlists' ? 'shortlists' : ''
+      window.history.replaceState(window.history.state, '', url)
+    }
+    setTab(next)
+  }
 
   return (
     <div className="app">
@@ -46,7 +57,7 @@ export default function App() {
               <button
                 type="button"
                 className="text-link"
-                onClick={() => setTab('releases')}
+                onClick={() => selectTab('releases')}
               >
                 {latest.missing_films.length} films missing release data
               </button>
@@ -61,7 +72,8 @@ export default function App() {
             key={t.id}
             type="button"
             className={tab === t.id ? 'active' : ''}
-            onClick={() => setTab(t.id)}
+            aria-current={tab === t.id ? 'page' : undefined}
+            onClick={() => selectTab(t.id)}
           >
             <span className="tab-full">{t.label}</span>
             <span className="tab-short">{t.short}</span>
@@ -70,8 +82,9 @@ export default function App() {
       </nav>
 
       <main>
-        {loading && <p className="status">Loading odds…</p>}
-        {error && (
+        {tab === 'shortlists' && <Shortlists />}
+        {tab !== 'shortlists' && loading && <p className="status">Loading odds…</p>}
+        {tab !== 'shortlists' && error && (
           <p className="status error">
             Could not load data ({error}). Run{' '}
             <code>python -m scraper.aggregate</code> then rebuild.
