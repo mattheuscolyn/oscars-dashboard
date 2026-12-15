@@ -3,22 +3,26 @@ import data from '../data/shortlists-2027.json'
 import './Shortlists.css'
 
 type Entry = { film: string; detail?: string; rank?: number; pct?: number }
-type Category = { id: string; label: string; tracked: boolean; entries: Entry[]; topFiveMisses: Entry[] }
+type Category = { id: string; label: string; tracked: boolean; entries: Entry[]; topTenMisses: Entry[] }
 const categories: Category[] = data.categories
 const snapshotDate = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'long', timeZone: 'UTC',
 }).format(new Date(data.snapshotAt))
-const counts = categories.flatMap(category => category.topFiveMisses)
+const topFiveMissCount = categories.flatMap(category => category.topTenMisses)
+  .filter(entry => (entry.rank ?? Infinity) <= 5).length
 const rankedCategories = categories.filter(category => category.tracked).length
 const topFiveTotal = 5 * rankedCategories
 
 export function Shortlists() {
   const [categoryId, setCategoryId] = useState(categories[0].id)
+  const [showMisses, setShowMisses] = useState(false)
   const category = categories.find(item => item.id === categoryId) ?? categories[0]
-  const entries = [...category.entries].sort((a, b) =>
-    (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.film.localeCompare(b.film),
-  )
-  const ranked = entries.filter(entry => entry.rank !== undefined).length
+  const misses = showMisses ? category.topTenMisses : []
+  const entries = [
+    ...category.entries.map(entry => ({ ...entry, missed: false })),
+    ...misses.map(entry => ({ ...entry, missed: true })),
+  ].sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.film.localeCompare(b.film))
+  const unranked = category.entries.filter(entry => entry.rank === undefined).length
 
   return (
     <section className="panel shortlists" aria-labelledby="shortlists-heading">
@@ -32,7 +36,7 @@ export function Shortlists() {
 
       <div className="shortlist-overview">
         <div>
-          <span className="shortlist-stat">{topFiveTotal - counts.length}/{topFiveTotal}</span>
+          <span className="shortlist-stat">{topFiveTotal - topFiveMissCount}/{topFiveTotal}</span>
           <span> pre-shortlist top-five picks advanced</span>
         </div>
         <p>Across {rankedCategories} categories with odds. This is a fixed snapshot, not an updated forecast.</p>
@@ -43,19 +47,18 @@ export function Shortlists() {
         <select id="shortlist-category" value={category.id} onChange={event => setCategoryId(event.target.value)}>
           {categories.map(item => <option key={item.id} value={item.id}>{item.label} · {item.entries.length}</option>)}
         </select>
-        <p aria-live="polite">{entries.length} advanced{category.tracked && ranked < entries.length ? ` · ${entries.length - ranked} not in snapshot` : ''}</p>
+        {category.tracked && (
+          <label className="shortlist-toggle">
+            <input type="checkbox" checked={showMisses} onChange={event => setShowMisses(event.target.checked)} />
+            Show top-10 misses
+          </label>
+        )}
+        <p aria-live="polite">
+          {category.entries.length} advanced
+          {category.tracked && unranked > 0 ? ` · ${unranked} not in snapshot` : ''}
+          {category.tracked && showMisses ? (misses.length ? ` · ${misses.length} not shortlisted` : ' · No top-10 misses') : ''}
+        </p>
       </div>
-
-      {category.topFiveMisses.length > 0 && (
-        <aside className="shortlist-misses" aria-label="Top-five misses">
-          <strong>Top-five misses</strong>
-          <ul>
-            {category.topFiveMisses.map(entry => (
-              <li key={entry.film}>{entry.film} <span>#{entry.rank} · {entry.pct?.toFixed(2)}%</span></li>
-            ))}
-          </ul>
-        </aside>
-      )}
 
       <table className="shortlist-table" aria-label={`${category.label} shortlist`}>
         <thead>
@@ -66,10 +69,11 @@ export function Shortlists() {
         </thead>
         <tbody>
           {entries.map(entry => (
-            <tr key={`${entry.film}:${entry.detail ?? ''}`}>
+            <tr key={`${entry.film}:${entry.detail ?? ''}:${entry.rank ?? 'unranked'}`} className={entry.missed ? 'shortlist-cut' : undefined}>
               <th scope="row">
                 {category.id === 'song' ? entry.detail : entry.film}
                 {entry.detail && <small>{category.id === 'song' ? entry.film : entry.detail}</small>}
+                {entry.missed && <span className="shortlist-cut-label">Not shortlisted</span>}
               </th>
               {category.tracked && (
                 <>
