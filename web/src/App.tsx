@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AwardsTimeline } from './components/AwardsTimeline'
 import { ByCategory } from './components/ByCategory'
 import { Momentum } from './components/Momentum'
 import { Releases } from './components/Releases'
@@ -66,10 +67,13 @@ export default function App() {
         </p>
       </header>
 
+      {(latest?.season ?? '2027') === '2027' && <AwardsTimeline onShortlists={() => selectTab('shortlists')} />}
+
       <nav className="tabs" aria-label="Dashboard sections">
         {TABS.map((t) => (
           <button
             key={t.id}
+            id={`dashboard-tab-${t.id}`}
             type="button"
             className={tab === t.id ? 'active' : ''}
             aria-current={tab === t.id ? 'page' : undefined}

@@ -1,0 +1,80 @@
+[
+  {
+    "date": "2026-12-07",
+    "title": "Golden Globe nominations",
+    "url": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+    "type": "announcement"
+  },
+  {
+    "date": "2026-12-15",
+    "title": "Oscars shortlists",
+    "url": "https://press.oscars.org/news/99th-oscarsr-shortlists-12-award-categories-announced",
+    "type": "announcement"
+  },
+  {
+    "date": "2027-01-03",
+    "title": "Critics Choice Awards",
+    "url": "https://www.criticschoice.com/32nd-annual-critics-choice-awards-to-be-held-on-sunday-january-3-2027-at-the-barker-hangar/",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-01-10",
+    "title": "Golden Globes",
+    "url": "https://goldenglobes.com/articles/the-84th-annual-golden-globes-timetable-eligibility-rules-and-campaign-guidelines-announced/",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-01-19",
+    "title": "BAFTA nominations",
+    "url": "https://www.bafta.org/media-centre/press-releases/2027-film-awards-opens-for-entries/",
+    "type": "announcement"
+  },
+  {
+    "date": "2027-01-21",
+    "title": "Oscars nominations",
+    "url": "https://www.oscars.org/99th-oscars-and-academy-key-dates",
+    "type": "announcement"
+  },
+  {
+    "date": "2027-01-30",
+    "title": "Directors Guild Awards",
+    "url": "https://www.dga.org/News/PressReleases/2026/260722_79th_DGA_Awards_Schedule",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-02-13",
+    "title": "Writers Guild Awards",
+    "url": "https://www.wga.org/news-events/news/press/2026/2027-writers-guild-awards-date-announced",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-02-21",
+    "title": "BAFTA Film Awards",
+    "url": "https://www.bafta.org/media-centre/press-releases/2027-film-awards-opens-for-entries/",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-02-27",
+    "title": "Producers Guild Awards",
+    "url": "https://yg.producersguildawards.com/en/home/timeline",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-02-28",
+    "title": "Actor Awards (SAG-AFTRA)",
+    "url": "https://www.actorawards.org/faq",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-03-06",
+    "title": "Independent Spirit Awards",
+    "url": "https://www.filmindependent.org/spirit-awards/event-details/",
+    "type": "ceremony"
+  },
+  {
+    "date": "2027-03-14",
+    "title": "Oscars ceremony",
+    "url": "https://www.oscars.org/99th-oscars-and-academy-key-dates",
+    "type": "ceremony"
+  }
+]
