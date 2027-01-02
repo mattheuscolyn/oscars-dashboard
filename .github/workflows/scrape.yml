@@ -39,6 +39,9 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
 
+      - name: Test scraper recovery
+        run: python -m unittest discover -s tests -v
+
       - name: Scrape odds
         run: python scrape.py --force
 

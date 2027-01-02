@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 from .films import write_missing_films
 from .parse import extract_source_odds
@@ -34,15 +36,35 @@ USER_AGENT = (
 )
 
 
-# A per-award button is the last matching show control: the other
-# matching buttons are inside its visible contender detail cards.
-AWARD_SHOW_ALL_JS = """(award) => {
-    const buttons = award.querySelectorAll('[data-alias="expand__show-button"] button');
-    const button = buttons[buttons.length - 1];
-    if (!button) return false;
+# Scope the control to the award itself, never to an individual contender.
+# Nested detail controls can be inserted/reordered as lists load.
+AWARD_SHOW_ALL_SELECTOR = (
+    '[data-alias="expand__show-button"] button'
+    ':not([data-component="predictions-contestant-item"] *)'
+)
+AWARD_SHOW_ALL_JS = r"""(award) => {
+    const buttons = Array.from(award.querySelectorAll(
+      '[data-alias="expand__show-button"] button:not([data-component="predictions-contestant-item"] *)'
+    ));
+    const button = buttons.find(b => /(?:see|show)\s+all/i.test(b.textContent || ''))
+        || buttons[buttons.length - 1];
+    if (!button || /(?:see|show)\s+less/i.test(button.textContent || '')) return false;
     button.click();
     return true;
 }"""
+
+SOURCE_ATTEMPTS = 2
+SOURCE_RETRY_DELAY = 20
+
+
+class IncompleteSnapshotError(RuntimeError):
+    """Incomplete upstream odds must never replace a usable snapshot."""
+
+
+def _award_show_button(award):
+    buttons = award.locator(AWARD_SHOW_ALL_SELECTOR)
+    named = buttons.filter(has_text=re.compile(r"(?:see|show)\s+all", re.I))
+    return named.first if named.count() else buttons.last
 
 
 def _wait_for_more_contenders(page, index: int, before: int) -> bool:
@@ -80,9 +102,11 @@ def expand_all_categories(page) -> int:
         name = (award.locator("h1, h2, h3, h4, h5, h6").first.text_content() or "").strip()
         items = award.locator('[data-component="predictions-contestant-item"]')
         before = items.count()
-        button = award.locator('[data-alias="expand__show-button"] button').last
+        button = _award_show_button(award)
 
-        if button.count() == 0 or not button.is_visible():
+        if button.count() == 0 or not button.is_visible() or re.search(
+            r"(?:see|show)\s+less", button.text_content() or "", re.I
+        ):
             print(f"    {name}: {before} entries (already expanded/no button)")
             continue
 
@@ -124,54 +148,90 @@ def expand_all_categories(page) -> int:
             failures.append(f"{name}: {items.count()} entries after See All")
 
     if failures:
-        raise RuntimeError(
+        raise IncompleteSnapshotError(
             "Gold Derby category expansion incomplete; refusing to save "
             "a truncated odds snapshot: " + "; ".join(failures)
         )
     return expanded
 
 
-def scrape_all(headless: bool = True) -> dict:
-    scraped_at = datetime.now(timezone.utc).isoformat()
-    sources_data: dict = {}
+def _previous_source_counts() -> dict:
+    """Use the last archived observation as a truncation guard, not data."""
+    for path in sorted(SNAPSHOTS_DIR.glob("*.json"), reverse=True):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if data.get("season") != SEASON:
+                continue
+            return {
+                source: {name.casefold(): len(rows) for name, rows in cats.items()}
+                for source, cats in data["sources"].items()
+            }
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return {}
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=headless)
-        context = browser.new_context(user_agent=USER_AGENT)
+
+def _validate_source(categories: dict, previous: dict) -> None:
+    counts = {name.casefold(): len(rows) for name, rows in categories.items()}
+    if not counts:
+        raise IncompleteSnapshotError("Source returned zero categories.")
+    missing = sorted(set(previous) - set(counts))
+    truncated = [
+        name for name, count in counts.items()
+        if count <= 5 and previous.get(name, 0) > 5
+    ]
+    if missing or truncated:
+        raise IncompleteSnapshotError(
+            f"Missing categories: {missing}; possible top-five truncation: {truncated}"
+        )
+
+
+def _scrape_source(context, source_key: str, url: str, previous: dict) -> dict:
+    # A reload gives failed async expansion a clean document rather than
+    # repeatedly clicking controls whose state may already be inconsistent.
+    for attempt in range(1, SOURCE_ATTEMPTS + 1):
         page = context.new_page()
-        page.set_default_timeout(60_000)
-
-        for source_key, url in SOURCES.items():
-            print(f"Scraping {source_key}: {url}")
+        try:
+            page.set_default_timeout(60_000)
+            print(f"Scraping {source_key} (attempt {attempt}/{SOURCE_ATTEMPTS}): {url}", flush=True)
             page.goto(url, wait_until="domcontentloaded")
             page.wait_for_timeout(4000)
-
-            body_len = len(page.inner_text("body") or "")
-            if body_len < 500:
-                print(f"  Page looks thin ({body_len} chars), waiting longer...")
+            if len(page.inner_text("body") or "") < 500:
                 page.wait_for_timeout(5000)
-
             page.wait_for_selector(
-                '[data-component="predictions-contestant-item"]',
-                timeout=60_000,
+                '[data-component="predictions-contestant-item"]', timeout=60_000
             )
             expanded = expand_all_categories(page)
             print(f"  Expanded {expanded} category lists")
-
             categories = extract_source_odds(page)
-            n_entries = sum(len(v) for v in categories.values())
-            print(f"  Found {len(categories)} categories, {n_entries} entries")
+            _validate_source(categories, previous)
+            print(f"  Found {len(categories)} categories, {sum(map(len, categories.values()))} entries")
+            return categories
+        except (IncompleteSnapshotError, PlaywrightError) as exc:
+            if attempt == SOURCE_ATTEMPTS:
+                raise
+            print(f"  {source_key} incomplete: {exc}; retrying in a fresh page", flush=True)
+        finally:
+            page.close()
+        time.sleep(SOURCE_RETRY_DELAY)
+    raise AssertionError("unreachable")
 
-            if not categories:
-                browser.close()
-                raise RuntimeError(
-                    f"Source '{source_key}' returned zero categories. "
-                    "Selectors may be broken."
+
+def scrape_all(headless: bool = True) -> dict:
+    scraped_at = datetime.now(timezone.utc).isoformat()
+    sources_data: dict = {}
+    previous = _previous_source_counts()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=headless)
+        try:
+            context = browser.new_context(user_agent=USER_AGENT)
+            for source_key, url in SOURCES.items():
+                sources_data[source_key] = _scrape_source(
+                    context, source_key, url, previous.get(source_key, {})
                 )
-
-            sources_data[source_key] = categories
-
-        browser.close()
+        finally:
+            browser.close()
 
     return {
         "scraped_at": scraped_at,
